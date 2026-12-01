@@ -43,13 +43,14 @@
 // on the sum, with max drawdown still <= 0.87% on the dev window
 // (guardrail: 25%). The choice is re-derived here, not inherited.
 //
-// Dev-grade results (simulator with the kit's exact fill model, validated
-// byte-exact: buy-and-hold on this window +$25.255323 in both the sim and
-// kit grade-local; to be confirmed by grade-local on the final commit):
+// Dev-grade results (kit grade-local --driver process, final commit,
+// TP 150; graded twice, byte-identical action logs):
 //   dev window 30 Nov 18:01 UTC -> 1 Dec 18:00 UTC (BTC $58,778 ->
-//   $60,463, buy-and-hold +$25.26): net PnL +$29.84 (sim; grade-local
-//   on v1 at TP +100 bp gave +$22.167034, byte-exact vs the sim),
-//   6 fills, 3 round trips, win rate 100%, max drawdown 0.87%.
+//   $60,463, buy-and-hold +$25.26): net PnL +$29.837497, 6 fills,
+//   3 round trips, win rate 100%, max drawdown 0.87%, fees $2.44,
+//   net PnL at 2x fees +$27.38. Two executions, byte-identical action
+//   log (e4458d22...), L1 regrade reproduced byte for byte. v1 at
+//   TP +100 bp graded +$22.167034, byte-exact vs the sim.
 //   Cross-checks (same simulator): 23 Nov up window +$35.46, 3 round
 //   trips; 18 Nov down window +$11.86, 3 round trips (buy-and-hold
 //   there is -$31.63). Positive on all three windows.

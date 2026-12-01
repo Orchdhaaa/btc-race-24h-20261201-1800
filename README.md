@@ -35,22 +35,23 @@ standing order, and it is the wrong shape for an uptrend window.
 
 ## Dev grade (local, `grade-local --driver process`)
 
-- **Net PnL: +$22.17 USDC** (gate: > 0 — PASSES), return +2.22%
+- **Net PnL: +$29.84 USDC** (gate: > 0 — PASSES), return +2.98%
 - Trades: 6 fills (3 round trips, so the bot trades through the window
   instead of betting on one signal), win rate 100%
-- Max drawdown: 0.64% (guardrail: <= 25% — passes)
-- Fees: $2.43; net PnL at 2x fees: +$19.74
+- Max drawdown: 0.87% (guardrail: <= 25% — passes)
+- Fees: $2.44; net PnL at 2x fees: +$27.38
 - Determinism: two independent local grades give identical
-  `action_log_sha256` and identical net PnL
+  `action_log_sha256` (`e4458d22...`) and identical net PnL; L1 regrade
+  reproduced byte for byte
 - Cross-checks on two other frozen dev windows (simulator with the
   kit's exact fill model, validated byte-for-byte against `grade-local`
   on buy-and-hold: +$25.255323 in both): 23 Nov up window (BTC
-  $58,957 -> $61,102, buy-and-hold +$32.17) +$31.73, 3 round trips;
+  $58,957 -> $61,102, buy-and-hold +$32.17) +$35.46, 3 round trips;
   18 Nov down window (BTC $65,083 -> $63,261, buy-and-hold -$31.63)
-  +$13.93, 3 round trips
+  +$11.86, 3 round trips
 - Robustness: every +/-10 bp perturbation of TP/stop/arm/trail and
   +/-36 bars of max hold keeps every window positive (worst dev
-  +$14.73, worst across-window min +$9.37); 0/18 perturbations go
+  +$17.54, worst across-window min +$9.37); 0/18 perturbations go
   negative anywhere. The sensitive choice is the +25 bp trend
   threshold (+30 bp flips the down window to -$0.76, +40 bp to
   -$27.73); 25 bp is the plateau

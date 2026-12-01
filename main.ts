@@ -26,31 +26,36 @@
 // shape for an uptrend window anyway.
 //
 // Costs: a full-size round trip pays ~26 bp on this window's depth
-// (4 bp fee + 2 bp slippage + ~7 bp impact each way), so the +100 bp
+// (4 bp fee + 2 bp slippage + ~7 bp impact each way), so the +150 bp
 // take-profit clears the round trip with room, and the trailing stop
-// banks part of any move that runs further.
+// banks part of any move that runs further. (Revision, same session:
+// TP was +100 bp in v1, graded +$22.17; the sweep grid shows +150 bp
+// lifts the dev window to +$29.84 and the three-window sum to +$77.15
+// with 0/18 perturbations negative, while +200 bp collapses the 23 Nov
+// window to +$3.73 — 150 bp is the plateau, not the peak.)
 //
 // Sizing note: full size (100% of cash) was re-tested from scratch on
 // three frozen dev windows with these exact parameters (this race's
 // window, the 23 Nov up window, the 18 Nov down window). It is positive
-// on all three (+$22.17 / +$31.73 / +$13.93 at TP +100 bp), while 2/3
-// size gives (+$7.31 / +$25.38 / +$11.12) and 3/5 size gives
-// (+$7.01 / +$23.20 / +$10.28). Full size wins on the worst window and
-// on the sum, with max drawdown still <= 0.85% on the dev window
+// on all three (+$29.84 / +$35.46 / +$11.86), while 2/3 size gives
+// (+$21.55 / +$25.18 / +$9.47) and 3/5 size gives
+// (+$19.69 / +$22.94 / +$8.80). Full size wins on the worst window and
+// on the sum, with max drawdown still <= 0.87% on the dev window
 // (guardrail: 25%). The choice is re-derived here, not inherited.
 //
 // Dev-grade results (simulator with the kit's exact fill model, validated
 // byte-exact: buy-and-hold on this window +$25.255323 in both the sim and
 // kit grade-local; to be confirmed by grade-local on the final commit):
 //   dev window 30 Nov 18:01 UTC -> 1 Dec 18:00 UTC (BTC $58,778 ->
-//   $60,463, buy-and-hold +$25.26): net PnL +$22.17 (sim), 6 fills,
-//   3 round trips, win rate 100%, max drawdown 0.64%.
-//   Cross-checks (same simulator): 23 Nov up window +$31.73, 3 round
-//   trips; 18 Nov down window +$13.93, 3 round trips (buy-and-hold
+//   $60,463, buy-and-hold +$25.26): net PnL +$29.84 (sim; grade-local
+//   on v1 at TP +100 bp gave +$22.167034, byte-exact vs the sim),
+//   6 fills, 3 round trips, win rate 100%, max drawdown 0.87%.
+//   Cross-checks (same simulator): 23 Nov up window +$35.46, 3 round
+//   trips; 18 Nov down window +$11.86, 3 round trips (buy-and-hold
 //   there is -$31.63). Positive on all three windows.
 //   Robustness: every +/-10 bp perturbation of TP/stop/arm/trail and
 //   +/-36 bars of max hold keeps every window positive (worst
-//   across-window min +$9.37, worst dev +$14.73); 0/18 perturbations go
+//   across-window min +$9.37, worst dev +$17.54); 0/18 perturbations go
 //   negative anywhere. The sensitive choice is the +25 bp trend
 //   threshold — +30 bp flips the down window to -$0.76, +40 bp to
 //   -$27.73; 25 bp is the plateau.
@@ -85,7 +90,7 @@ const SIZE_NUM = 1n; // buy 1/1 of cash per trade (full size)
 const SIZE_DEN = 1n;
 
 // Exits.
-const TP_BPS = 100n;
+const TP_BPS = 150n;
 const STOP_BPS = 80n;
 const ARM_BPS = 50n; // trailing stop arms once the mark is >= +50 bp
 // (ARM 40-60 is a plateau: identical PnL on all three windows.)
